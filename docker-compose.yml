@@ -1,0 +1,19 @@
+services:
+  repo-atlas:
+    build: .
+    ports:
+      - "8787:8787"
+    environment:
+      HOST: "0.0.0.0"
+      PORT: "8787"
+      DATA_DIR: "/data"
+      # Optional AI provider configuration:
+      # ASSISTANT_PROVIDER: "gemini" # gemini | openai | ollama | anthropic | none
+      # GEMINI_API_KEY: "${GEMINI_API_KEY:-}"
+      # OPENAI_API_KEY: "${OPENAI_API_KEY:-}"
+      # ANTHROPIC_API_KEY: "${ANTHROPIC_API_KEY:-}"
+    volumes:
+      - repo_atlas_data:/data
+
+volumes:
+  repo_atlas_data:

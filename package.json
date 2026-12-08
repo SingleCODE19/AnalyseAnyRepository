@@ -1,0 +1,16 @@
+{
+  "name": "repo-atlas",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Interactive 3D repository explorer and codebase analysis system",
+  "workspaces": ["server", "web"],
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "build": "npm run build -w web && npm run build -w server",
+    "start": "npm run start -w server",
+    "typecheck": "npm run typecheck -w server && npm run typecheck -w web",
+    "test": "npm run test -w server",
+    "analyze": "npm run analyze -w server --"
+  },
+  "engines": { "node": ">=20.10" }
+}
